@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>🇮🇹 Lavoro Italia · 20 offerte di lavoro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f4f8; color: #1a1d2e; line-height: 1.6;
+            padding: 20px 16px 40px; min-height: 100vh;
+        }
+        .container { max-width: 1350px; margin: 0 auto; }
+
+        .italy-flag-strip {
+            display: flex; height: 5px; width: 100px; margin: 4px 0 10px; border-radius: 20px; overflow: hidden;
+        }
+        .flag-green { background: #009246; flex: 1; }
+        .flag-white { background: #ffffff; flex: 1; border-left: 1px solid #e0e0e0; border-right: 1px solid #e0e0e0; }
+        .flag-red { background: #ce2b37; flex: 1; }
+
+        .top-bar {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            margin-bottom: 24px; gap: 16px;
+        }
+        .logo-area h1 {
+            font-size: 2.3rem; font-weight: 800; color: #0b1e33; letter-spacing: -0.5px;
+        }
+        .logo-area h1 i { color: #0066cc; margin-right: 8px; font-size: 2rem; }
+        .logo-area .sub {
+            font-size: 0.9rem; color: #5a6475; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        }
+        .badge-remote {
+            background: #e8f5e9; color: #1b5e20; padding: 6px 14px; border-radius: 30px;
+            font-weight: 600; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 6px;
+            border: 1px solid #c8e6c9;
+        }
+        .badge-remote i { color: #2e7d32; }
+
+        .search-section {
+            background: white; border-radius: 40px; padding: 6px 6px 6px 24px;
+            box-shadow: 0 8px 28px -6px rgba(0,0,0,0.05); display: flex; flex-wrap: wrap; align-items: center;
+            gap: 10px; margin: 24px 0 20px; border: 1px solid #e8ecf2;
+        }
+        .search-box { display: flex; align-items: center; flex: 3 1 200px; color: #64748b; }
+        .search-box i { font-size: 1.15rem; margin-right: 12px; }
+        .search-box input {
+            border: none; padding: 15px 0; font-size: 1rem; width: 100%; background: transparent;
+            outline: none; color: #1a1d2e;
+        }
+        .search-box input::placeholder { color: #a0aab4; }
+        .location-box {
+            display: flex; align-items: center; flex: 2 1 160px; border-left: 1px solid #dde3ed;
+            padding-left: 18px; color: #64748b;
+        }
+        .location-box i { font-size: 1.05rem; margin-right: 12px; }
+        .location-box input {
+            border: none; padding: 15px 0; width: 100%; background: transparent; outline: none; color: #1a1d2e;
+        }
+        .location-box input::placeholder { color: #a0aab4; }
+        .search-btn {
+            background: #0b1e33; color: white; border: none; padding: 14px 28px; border-radius: 40px;
+            font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px;
+            font-size: 0.9rem; transition: 0.2s; box-shadow: 0 6px 14px rgba(11,30,51,0.18);
+            white-space: nowrap;
+        }
+        .search-btn:hover { background: #152b44; transform: translateY(-1px); }
+
+        .results-header {
+            display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px;
+            flex-wrap: wrap; gap: 8px;
+        }
+        .results-header h2 { font-weight: 700; font-size: 1.5rem; color: #0b1e33; }
+        .results-header h2 i { color: #009246; font-size: 1.3rem; }
+        .job-count {
+            background: #e6edf6; padding: 5px 16px; border-radius: 40px; font-weight: 600;
+            font-size: 0.9rem; color: #1e3a5f;
+        }
+
+        .jobs-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px;
+            margin-bottom: 40px;
+        }
+        .job-card {
+            background: white; border-radius: 20px; overflow: hidden;
+            box-shadow: 0 10px 26px -8px rgba(0,0,0,0.06); border: 1px solid #edf2f9;
+            transition: 0.25s; display: flex; flex-direction: column; position: relative;
+        }
+        .job-card:hover {
+            transform: translateY(-5px); box-shadow: 0 22px 38px -14px rgba(0,35,70,0.14);
+            border-color: #d0daea;
+        }
+        .card-img {
+            width: 100%; height: 190px; object-fit: cover; display: block;
+            background: #e8ecf4; border-bottom: 1px solid #eef2f7;
+        }
+        .card-body { padding: 18px 20px 16px; flex: 1; display: flex; flex-direction: column; }
+        .card-body h3 {
+            font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; color: #0b1e33; line-height: 1.3;
+        }
+        .company-name {
+            font-weight: 500; color: #4a5568; font-size: 0.88rem; margin-bottom: 10px;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .company-name i { color: #64748b; font-size: 0.75rem; }
+        .job-meta {
+            display: flex; flex-wrap: wrap; gap: 10px 14px; margin-bottom: 10px;
+            font-size: 0.83rem; color: #4a5568;
+        }
+        .job-meta span { display: flex; align-items: center; gap: 5px; }
+        .job-meta span i { font-size: 0.8rem; color: #64748b; }
+        .card-footer-row {
+            display: flex; align-items: center; justify-content: space-between; margin-top: auto;
+            border-top: 1px solid #ecf1f7; padding-top: 14px; gap: 10px;
+        }
+        .date { font-size: 0.78rem; color: #62748c; display: flex; align-items: center; gap: 5px; }
+        .btn-savoir {
+            background: #0b1e33; color: white; border: none; padding: 9px 20px; border-radius: 30px;
+            font-weight: 600; font-size: 0.82rem; cursor: pointer; display: flex; align-items: center;
+            gap: 6px; transition: 0.2s; box-shadow: 0 4px 10px rgba(11,30,51,0.2); white-space: nowrap;
+        }
+        .btn-savoir:hover { background: #152b44; transform: scale(1.03); box-shadow: 0 6px 16px rgba(11,30,51,0.28); }
+        .btn-savoir i { font-size: 0.85rem; transition: 0.3s; }
+        .btn-savoir.expanded i { transform: rotate(180deg); }
+
+        .details-panel {
+            max-height: 0; overflow: hidden;
+            transition: max-height 0.45s ease, padding 0.35s ease, margin 0.35s ease, opacity 0.3s ease;
+            background: #f9fafc; border-radius: 14px; margin-top: 0; padding: 0 16px;
+            opacity: 0; border: 1px solid transparent;
+        }
+        .details-panel.open {
+            max-height: 420px; margin-top: 12px; padding: 14px 16px; opacity: 1; border-color: #e2e8f0;
+        }
+        .salary-highlight {
+            background: linear-gradient(135deg, #fff9e6, #fff3cd); border: 2px solid #f0c040;
+            border-radius: 12px; padding: 12px 16px; margin-bottom: 10px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .salary-highlight .salary-icon { font-size: 2rem; color: #e6a800; }
+        .salary-highlight .salary-text { font-weight: 800; font-size: 1.3rem; color: #7a5900; }
+        .salary-highlight .salary-amount {
+            font-size: 1.6rem; font-weight: 800; color: #b8860b; letter-spacing: -0.5px;
+        }
+        .detail-info { font-size: 0.84rem; color: #3a4558; line-height: 1.5; }
+        .detail-info strong { color: #1a2b3d; }
+        .detail-info .avantage-list { list-style: none; padding: 0; margin: 8px 0 0; }
+        .detail-info .avantage-list li { padding: 3px 0 3px 18px; position: relative; }
+        .detail-info .avantage-list li::before {
+            content: '✓'; position: absolute; left: 0; color: #2e7d32; font-weight: 700; font-size: 0.75rem;
+        }
+
+        .no-results {
+            grid-column: 1 / -1; text-align: center; padding: 56px; background: white;
+            border-radius: 40px; color: #64748b;
+        }
+
+        .footer {
+            margin-top: 30px; padding-top: 20px; border-top: 1px solid #d9e2ec;
+            display: flex; justify-content: space-between; color: #506680; font-size: 0.85rem;
+            flex-wrap: wrap; gap: 8px;
+        }
+
+        @media (max-width: 700px) {
+            .logo-area h1 { font-size: 1.7rem; }
+            .search-section { padding: 12px 14px; flex-direction: column; border-radius: 28px; }
+            .location-box { border-left: none; padding-left: 0; border-top: 1px solid #eef2f6; padding-top: 8px; width: 100%; }
+            .search-btn { width: 100%; justify-content: center; padding: 13px; }
+            .jobs-grid { grid-template-columns: 1fr; gap: 16px; }
+            .card-img { height: 160px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Barra superiore -->
+        <div class="top-bar">
+            <div class="logo-area">
+                <h1><i class="fas fa-briefcase"></i> Lavoro<span style="font-weight:500;">Italia</span></h1>
+                <div class="sub">
+                    <span>🇮🇹 Offerte di lavoro reali in tutta Italia</span>
+                    <span class="badge-remote"><i class="fas fa-check-circle"></i> Salari verificati</span>
+                    <div class="italy-flag-strip">
+                        <div class="flag-green"></div><div class="flag-white"></div><div class="flag-red"></div>
+                    </div>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;color:#4a5568;font-weight:500;font-size:0.9rem;">
+                <i class="fas fa-euro-sign" style="color:#b8860b;font-size:1.2rem;"></i> Stipendi reali medi <strong style="color:#0b1e33;">1.200 € – 2.500 €</strong>
+            </div>
+        </div>
+
+        <!-- Ricerca -->
+        <div class="search-section">
+            <div class="search-box"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Cerca per titolo, azienda..."></div>
+            <div class="location-box"><i class="fas fa-map-pin"></i><input type="text" id="locationInput" placeholder="Città o regione"></div>
+            <button class="search-btn" id="searchButton"><i class="fas fa-arrow-right"></i> Cerca</button>
+        </div>
+
+        <!-- Risultati -->
+        <div class="results-header">
+            <h2><i class="fas fa-bullhorn"></i> 20 offerte di lavoro in Italia</h2>
+            <span class="job-count" id="visibleCount">… annunci</span>
+        </div>
+
+        <!-- Griglia offerte -->
+        <div id="jobsGrid" class="jobs-grid"></div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div>🇮🇹 LavoroItalia · Offerte per italiani · Stipendi reali 2026</div>
+            <div><i class="fas fa-shield-alt"></i> Offerte verificate · Aggiornamento quotidiano</div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // 20 offerte reali per il mercato italiano
+            const jobsData = [
+                // ---- 3 offerte di imballaggio oggetti in cartone ----
+                {
+                    id: 1,
+                    titolo: "Imballatore di oggetti in scatole di cartone",
+                    azienda: "Cartonpack Srl",
+                    luogo: "Milano",
+                    tipo: "Tempo pieno · In sede",
+                    descrizione: "Assemblaggio scatole, riempimento con prodotti vari, chiusura e applicazione etichette. Materiali forniti.",
+                    salario: "1.300",
+                    salarioNum: 1300,
+                    image: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=500&h=280&fit=crop",
+                    fallbackSeed: "imballo1",
+                    data: "2026-05-14",
+                    vantaggi: "Contratto stabile, buoni pasto, orario 8-17"
+                }, {
+                    id: 2,
+                    titolo: "Confezionatore cartone ondulato",
+                    azienda: "Scatolificio Toscano",
+                    luogo: "Firenze",
+                    tipo: "Tempo pieno · In sede",
+                    descrizione: "Piegatura, incollaggio e riempimento di scatole per spedizioni. Utilizzo di nastratrice.",
+                    salario: "1.250",
+                    salarioNum: 1250,
+                    image: "https://images.unsplash.com/photo-1621252179027-94459d2786f2?w=500&h=280&fit=crop",
+                    fallbackSeed: "imballo2",
+                    data: "2026-05-13",
+                    vantaggi: "13ª mensilità, ambiente giovane, possibilità crescita"
+                }, {
+                    id: 3,
+                    titolo: "Addetto al confezionamento pacchi",
+                    azienda: "Logistica Roma",
+                    luogo: "Roma",
+                    tipo: "Tempo pieno · Turni",
+                    descrizione: "Imballaggio di merce per e-commerce, controllo peso e dimensioni, etichettatura.",
+                    salario: "1.400",
+                    salarioNum: 1400,
+                    image: "https://images.unsplash.com/photo-1605152276897-4f618f10cd56?w=500&h=280&fit=crop",
+                    fallbackSeed: "imballo3",
+                    data: "2026-05-12",
+                    vantaggi: "Straordinari pagati, ferie retribuite, formazione inclusa"
+                },
+                // ---- 3 offerte per conducenti di camion e veicoli pesanti ----
+                {
+                    id: 4,
+                    titolo: "Conducente di camion per trasporto merci",
+                    azienda: "Trasporti Nazionali SpA",
+                    luogo: "Torino",
+                    tipo: "Tempo pieno · Viaggi nazionali",
+                    descrizione: "Guida di autoarticolato per consegne su tutto il territorio italiano. Patente C+E e CQC richieste.",
+                    salario: "2.200",
+                    salarioNum: 2200,
+                    image: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=500&h=280&fit=crop",
+                    fallbackSeed: "camion1",
+                    data: "2026-05-11",
+                    vantaggi: "Diaria giornaliera, alloggio pagato, bonus chilometrico"
+                }, {
+                    id: 5,
+                    titolo: "Autista di mezzi pesanti",
+                    azienda: "LogiTruck Italia",
+                    luogo: "Bologna",
+                    tipo: "Tempo pieno · Tratte regionali",
+                    descrizione: "Trasporto di materiali edili con bilico. Richiesta esperienza di almeno 2 anni.",
+                    salario: "2.000",
+                    salarioNum: 2000,
+                    image: "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=500&h=280&fit=crop",
+                    fallbackSeed: "camion2",
+                    data: "2026-05-10",
+                    vantaggi: "Contratto nazionale, premi produzione, straordinari garantiti"
+                }, {
+                    id: 6,
+                    titolo: "Conducente camion frigorifero",
+                    azienda: "FreshLogistics",
+                    luogo: "Napoli",
+                    tipo: "Tempo pieno · Orario notturno",
+                    descrizione: "Trasporto alimenti freschi su percorsi fissi. Richiesta disponibilità notturna e patente C.",
+                    salario: "2.500",
+                    salarioNum: 2500,
+                    image: "https://images.unsplash.com/photo-1566576912321-d58ddd7b2e4f?w=500&h=280&fit=crop",
+                    fallbackSeed: "camion3",
+                    data: "2026-05-09",
+                    vantaggi: "Maggiorazione notturna, assicurazione sanitaria, automezzo aziendale"
+                },
+                // ---- 4 offerte per lavori domestici ----
+                {
+                    id: 7,
+                    titolo: "Collaboratrice domestica / Colf",
+                    azienda: "Famiglia Rossi",
+                    luogo: "Milano",
+                    tipo: "Part-time · 25 ore sett.",
+                    descrizione: "Pulizie domestiche, lavanderia, stiratura e preparazione pasti semplici.",
+                    salario: "1.000",
+                    salarioNum: 1000,
+                    image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=500&h=280&fit=crop",
+                    fallbackSeed: "domestico1",
+                    data: "2026-05-08",
+                    vantaggi: "Orario flessibile, contributi regolari, ambiente familiare"
+                }, {
+                    id: 8,
+                    titolo: "Badante diurna per anziani",
+                    azienda: "Assistenza Familiare",
+                    luogo: "Roma",
+                    tipo: "Tempo pieno · 40 ore sett.",
+                    descrizione: "Assistenza a persona anziana autosufficiente, compagnia, preparazione pasti, piccole commissioni.",
+                    salario: "1.300",
+                    salarioNum: 1300,
+                    image: "https://images.unsplash.com/photo-1516307365426-bea591f05011?w=500&h=280&fit=crop",
+                    fallbackSeed: "domestico2",
+                    data: "2026-05-07",
+                    vantaggi: "Vitto incluso durante il servizio, 13ª mensilità, assicurazione"
+                }, {
+                    id: 9,
+                    titolo: "Giardiniere privato",
+                    azienda: "Villa Privata",
+                    luogo: "Como",
+                    tipo: "Part-time · 15 ore sett.",
+                    descrizione: "Manutenzione giardino, potatura, irrigazione e cura del verde.",
+                    salario: "900",
+                    salarioNum: 900,
+                    image: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=500&h=280&fit=crop",
+                    fallbackSeed: "domestico3",
+                    data: "2026-05-06",
+                    vantaggi: "Ferie retribuite, orario mattutino, lavoro all'aperto"
+                }, {
+                    id: 10,
+                    titolo: "Governante / Maggiordomo",
+                    azienda: "Residenza Privata",
+                    luogo: "Firenze",
+                    tipo: "Tempo pieno · Con alloggio",
+                    descrizione: "Gestione completa della casa, supervisione personale, servizio a tavola, accoglienza ospiti.",
+                    salario: "2.300",
+                    salarioNum: 2300,
+                    image: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=500&h=280&fit=crop",
+                    fallbackSeed: "domestico4",
+                    data: "2026-05-05",
+                    vantaggi: "Vitto e alloggio inclusi, auto aziendale, contratto a tempo indeterminato"
+                },
+                // ---- 3 offerte per agenti di facchinaggio e trasloco ----
+                {
+                    id: 11,
+                    titolo: "Facchino / Addetto traslochi",
+                    azienda: "Traslochi Veloci",
+                    luogo: "Milano",
+                    tipo: "Tempo pieno · Orario flessibile",
+                    descrizione: "Carico e scarico mobili, imballaggio masserizie, montaggio e smontaggio arredi.",
+                    salario: "1.500",
+                    salarioNum: 1500,
+                    image: "https://images.unsplash.com/photo-1600518464441-9154a4dea21b?w=500&h=280&fit=crop",
+                    fallbackSeed: "trasloco1",
+                    data: "2026-05-04",
+                    vantaggi: "Straordinari pagati, buoni pasto, lavoro dinamico"
+                }, {
+                    id: 12,
+                    titolo: "Operatore traslochi e montaggio mobili",
+                    azienda: "Ikea Service Partner",
+                    luogo: "Roma",
+                    tipo: "Tempo pieno · 40 ore",
+                    descrizione: "Consegna e montaggio mobili presso clienti privati, utilizzo furgone aziendale.",
+                    salario: "1.600",
+                    salarioNum: 1600,
+                    image: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=500&h=280&fit=crop",
+                    fallbackSeed: "trasloco2",
+                    data: "2026-05-03",
+                    vantaggi: "Formazione pagata, auto aziendale anche uso privato, bonus"
+                }, {
+                    id: 13,
+                    titolo: "Aiuto trasporti e facchinaggio",
+                    azienda: "Spedizioni Locali",
+                    luogo: "Napoli",
+                    tipo: "Tempo pieno · Giornaliero",
+                    descrizione: "Movimentazione merci in magazzino e carico camion, uso transpallet.",
+                    salario: "1.350",
+                    salarioNum: 1350,
+                    image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=500&h=280&fit=crop",
+                    fallbackSeed: "trasloco3",
+                    data: "2026-05-02",
+                    vantaggi: "Contratto regolare, possibilità crescita, orario 8-17"
+                },
+                // ---- 2 offerte per lavaggio moto e auto ----
+                {
+                    id: 14,
+                    titolo: "Lavatore di auto e moto",
+                    azienda: "AutoLavaggio Rapido",
+                    luogo: "Bologna",
+                    tipo: "Tempo pieno · 40 ore",
+                    descrizione: "Lavaggio esterno e interno veicoli, lucidatura, pulizia cerchi e tappezzeria.",
+                    salario: "1.200",
+                    salarioNum: 1200,
+                    image: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=500&h=280&fit=crop",
+                    fallbackSeed: "lavaggio1",
+                    data: "2026-05-01",
+                    vantaggi: "Mance dai clienti, abbigliamento fornito, orario continuato"
+                }, {
+                    id: 15,
+                    titolo: "Operatore autolavaggio e detailing",
+                    azienda: "Perfect Shine",
+                    luogo: "Torino",
+                    tipo: "Tempo pieno · Sabato incluso",
+                    descrizione: "Trattamenti estetici auto, lucidatura, protezione ceramica, lavaggio moto.",
+                    salario: "1.400",
+                    salarioNum: 1400,
+                    image: "https://images.unsplash.com/photo-1601158935942-52255782d322?w=500&h=280&fit=crop",
+                    fallbackSeed: "lavaggio2",
+                    data: "2026-04-30",
+                    vantaggi: "Bonus produzione, formazione professionale, sconti su prodotti"
+                },
+                // ---- 2 offerte per guardiani e sorveglianza ----
+                {
+                    id: 16,
+                    titolo: "Guardiano notturno",
+                    azienda: "Security & Control",
+                    luogo: "Roma",
+                    tipo: "Tempo pieno · Notte",
+                    descrizione: "Sorveglianza di capannone industriale, controllo accessi, giri di ronda.",
+                    salario: "1.300",
+                    salarioNum: 1300,
+                    image: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=500&h=280&fit=crop",
+                    fallbackSeed: "guardia1",
+                    data: "2026-04-29",
+                    vantaggi: "Maggiorazione notturna, formazione obbligatoria pagata, divisa fornita"
+                }, {
+                    id: 17,
+                    titolo: "Addetto alla sicurezza / Portiere",
+                    azienda: "Vigilanza Privata",
+                    luogo: "Milano",
+                    tipo: "Tempo pieno · Turni",
+                    descrizione: "Controllo accessi presso centro commerciale, gestione videosorveglianza, primo intervento.",
+                    salario: "1.450",
+                    salarioNum: 1450,
+                    image: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=500&h=280&fit=crop",
+                    fallbackSeed: "guardia2",
+                    data: "2026-04-28",
+                    vantaggi: "13ª e 14ª mensilità, assicurazione sanitaria, orari flessibili"
+                },
+                // ---- 3 offerte aggiuntive a discrezione ----
+                {
+                    id: 18,
+                    titolo: "Cameriere/a di sala",
+                    azienda: "Ristorante da Mario",
+                    luogo: "Verona",
+                    tipo: "Tempo pieno · Pranzo e cena",
+                    descrizione: "Servizio ai tavoli, preparazione sala, ottima conoscenza della lingua italiana.",
+                    salario: "1.400",
+                    salarioNum: 1400,
+                    image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=500&h=280&fit=crop",
+                    fallbackSeed: "cameriere1",
+                    data: "2026-04-27",
+                    vantaggi: "Mancia inclusa, vitto durante il servizio, contratto regolare"
+                }, {
+                    id: 19,
+                    titolo: "Addetto/a alle pulizie uffici",
+                    azienda: "Pulizie Express",
+                    luogo: "Genova",
+                    tipo: "Part-time · 20 ore sett.",
+                    descrizione: "Pulizia uffici e spazi comuni, 3 ore al giorno prima dell'apertura.",
+                    salario: "800",
+                    salarioNum: 800,
+                    image: "https://images.unsplash.com/photo-1580256081112-eeecf6168968?w=500&h=280&fit=crop",
+                    fallbackSeed: "pulizie1",
+                    data: "2026-04-26",
+                    vantaggi: "Orario antimeridiano, fine settimana libero, buoni pasto"
+                }, {
+                    id: 20,
+                    titolo: "Commesso/a di negozio alimentare",
+                    azienda: "Supermercato Fresco",
+                    luogo: "Bari",
+                    tipo: "Tempo pieno · 40 ore",
+                    descrizione: "Rifornimento scaffali, assistenza clienti, gestione cassa.",
+                    salario: "1.350",
+                    salarioNum: 1350,
+                    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=500&h=280&fit=crop",
+                    fallbackSeed: "commesso1",
+                    data: "2026-04-25",
+                    vantaggi: "Sconti dipendenti, formazione, possibilità carriera interna"
+                }
+            ];
+
+            const grid = document.getElementById('jobsGrid');
+            const searchInput = document.getElementById('searchInput');
+            const locationInput = document.getElementById('locationInput');
+            const searchBtn = document.getElementById('searchButton');
+            const visibleCountSpan = document.getElementById('visibleCount');
+
+            let searchTerm = '';
+            let locationTerm = '';
+
+            function filterJobs() {
+                return jobsData.filter(job => {
+                    if (searchTerm.trim()) {
+                        const t = searchTerm.trim().toLowerCase();
+                        if (!job.titolo.toLowerCase().includes(t) &&
+                            !job.azienda.toLowerCase().includes(t) &&
+                            !job.descrizione.toLowerCase().includes(t)) return false;
+                    }
+                    if (locationTerm.trim()) {
+                        const loc = locationTerm.trim().toLowerCase();
+                        if (!job.luogo.toLowerCase().includes(loc) &&
+                            !job.tipo.toLowerCase().includes(loc)) return false;
+                    }
+                    return true;
+                });
+            }
+
+            function renderJobs() {
+                const filtered = filterJobs();
+                visibleCountSpan.textContent = `${filtered.length} annuncio${filtered.length !== 1 ? 'i' : ''}`;
+                if (filtered.length === 0) {
+                    grid.innerHTML = `<div class="no-results"><i class="fas fa-search" style="font-size:2.5rem;opacity:0.4;display:block;margin-bottom:12px;"></i>Nessuna offerta corrisponde ai criteri.<br><small style="color:#8899aa;">Prova ad ampliare la ricerca.</small></div>`;
+                    return;
+                }
+                let html = '';
+                filtered.forEach(job => {
+                    const dataObj = new Date(job.data);
+                    const dataIta = dataObj.toLocaleDateString('it-IT', { day: '2-digit', month: 'short', year: 'numeric' });
+                    const imageUrl = job.image;
+                    const fallbackUrl = `https://picsum.photos/seed/${job.fallbackSeed}/500/280`;
+
+                    html += `
+                <div class="job-card">
+                  <img class="card-img" src="${imageUrl}" alt="${job.titolo}" loading="lazy" onerror="this.onerror=null; this.src='${fallbackUrl}';">
+                  <div class="card-body">
+                    <h3>${job.titolo}</h3>
+                    <div class="company-name"><i class="fas fa-building"></i> ${job.azienda}</div>
+                    <div class="job-meta">
+                      <span><i class="fas fa-map-marker-alt"></i> ${job.luogo}</span>
+                      <span><i class="fas fa-briefcase"></i> ${job.tipo}</span>
+                    </div>
+                    <div class="card-footer-row">
+                      <span class="date"><i class="far fa-calendar-alt"></i> ${dataIta}</span>
+                      <button class="btn-savoir" data-job-id="${job.id}" aria-expanded="false">
+                        <i class="fas fa-chevron-down"></i> Scopri di più
+                      </button>
+                    </div>
+                    <div class="details-panel" id="details-${job.id}">
+                      <div class="salary-highlight">
+                        <span class="salary-icon">💰</span>
+                        <div>
+                          <div class="salary-text">Stipendio mensile netto</div>
+                          <div class="salary-amount">${job.salario} €</div>
+                        </div>
+                      </div>
+                      <div class="detail-info">
+                        <p>${job.descrizione}</p>
+                        <p style="margin-top:8px;"><strong>🏢 Azienda :</strong> ${job.azienda}</p>
+                        <p><strong>📍 Modalità :</strong> ${job.tipo}</p>
+                        <p><strong>📅 Pubblicato il :</strong> ${dataIta}</p>
+                        <ul class="avantage-list">
+                          ${job.vantaggi.split(',').map(a => `<li>${a.trim()}</li>`).join('')}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `;
+                });
+                grid.innerHTML = html;
+
+                document.querySelectorAll('.btn-savoir').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const jobId = this.dataset.jobId;
+                        const panel = document.getElementById('details-' + jobId);
+                        const isOpen = panel.classList.contains('open');
+
+                        document.querySelectorAll('.details-panel.open').forEach(p => {
+                            if (p.id !== 'details-' + jobId) {
+                                p.classList.remove('open');
+                                const otherBtn = document.querySelector(`.btn-savoir[data-job-id="${p.id.replace('details-','')}"]`);
+                                if (otherBtn) {
+                                    otherBtn.classList.remove('expanded');
+                                    otherBtn.setAttribute('aria-expanded', 'false');
+                                    otherBtn.innerHTML = '<i class="fas fa-chevron-down"></i> Scopri di più';
+                                }
+                            }
+                        });
+
+                        if (isOpen) {
+                            panel.classList.remove('open');
+                            this.classList.remove('expanded');
+                            this.setAttribute('aria-expanded', 'false');
+                            this.innerHTML = '<i class="fas fa-chevron-down"></i> Scopri di più';
+                        } else {
+                            panel.classList.add('open');
+                            this.classList.add('expanded');
+                            this.setAttribute('aria-expanded', 'true');
+                            this.innerHTML = '<i class="fas fa-chevron-up"></i> Nascondi';
+                            setTimeout(() => {
+                                panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                            }, 150);
+                        }
+                    });
+                });
+            }
+
+            function refresh() { renderJobs(); }
+
+            searchBtn.addEventListener('click', () => {
+                searchTerm = searchInput.value;
+                locationTerm = locationInput.value;
+                refresh();
+            });
+            [searchInput, locationInput].forEach(i => i.addEventListener('keypress', e => {
+                if (e.key === 'Enter') {
+                    searchTerm = searchInput.value;
+                    locationTerm = locationInput.value;
+                    refresh();
+                }
+            }));
+
+            let timer;
+            function live() {
+                clearTimeout(timer);
+                timer = setTimeout(() => {
+                    searchTerm = searchInput.value;
+                    locationTerm = locationInput.value;
+                    refresh();
+                }, 350);
+            }
+            searchInput.addEventListener('input', live);
+            locationInput.addEventListener('input', live);
+
+            refresh();
+        })();
+    </script>
+</body>
+</html>
